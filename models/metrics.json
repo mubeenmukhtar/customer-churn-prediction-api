@@ -1,0 +1,46 @@
+{
+  "dataset": "IBM Telco Customer Churn (7,043 rows)",
+  "train_rows": 5634,
+  "test_rows": 1409,
+  "test_churn_rate": 0.2654,
+  "selection_metric": "cv_roc_auc",
+  "best_model": "logistic_regression",
+  "models": {
+    "logistic_regression": {
+      "cv_roc_auc": 0.8476,
+      "test_roc_auc": 0.846,
+      "test_pr_auc": 0.6533,
+      "test_f1": 0.6271,
+      "test_precision": 0.5395,
+      "test_recall": 0.7487,
+      "test_brier": 0.1359,
+      "test_log_loss": 0.4154,
+      "mean_predicted_prob": 0.2677,
+      "optimal_threshold": 0.3142
+    },
+    "random_forest": {
+      "cv_roc_auc": 0.8447,
+      "test_roc_auc": 0.8417,
+      "test_pr_auc": 0.6548,
+      "test_f1": 0.608,
+      "test_precision": 0.5538,
+      "test_recall": 0.6738,
+      "test_brier": 0.1363,
+      "test_log_loss": 0.4186,
+      "mean_predicted_prob": 0.268,
+      "optimal_threshold": 0.3738
+    },
+    "xgboost": {
+      "cv_roc_auc": 0.8451,
+      "test_roc_auc": 0.8439,
+      "test_pr_auc": 0.6507,
+      "test_f1": 0.635,
+      "test_precision": 0.5603,
+      "test_recall": 0.7326,
+      "test_brier": 0.1364,
+      "test_log_loss": 0.4192,
+      "mean_predicted_prob": 0.2634,
+      "optimal_threshold": 0.3319
+    }
+  }
+}
