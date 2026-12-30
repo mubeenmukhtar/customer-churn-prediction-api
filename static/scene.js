@@ -53,7 +53,7 @@ function runFallback2D() {
     const rotY = t * 0.14 + curX;
     const rotX = 0.52 + curY;
 
-    ctx.strokeStyle = "rgba(31, 41, 55, 0.42)";
+    ctx.strokeStyle = "rgba(29, 78, 216, 0.42)";
     ctx.lineWidth = 0.9;
     for (let i = 1; i <= rings; i++) {
       const r = (i / rings) * 1.65;
@@ -70,7 +70,7 @@ function runFallback2D() {
       ctx.stroke();
     }
 
-    ctx.strokeStyle = "rgba(17, 24, 39, 0.18)";
+    ctx.strokeStyle = "rgba(185, 28, 28, 0.22)";
     ctx.lineWidth = 0.7;
     for (let j = 0; j < segs; j += 3) {
       const theta = (j / segs) * Math.PI * 2;
@@ -149,9 +149,9 @@ async function initThreeHiggsField() {
   const linePos = new Float32Array(lineVertices);
   lineGeo.setAttribute("position", new THREE.BufferAttribute(linePos, 3));
   const lineMat = new THREE.LineBasicMaterial({
-    color: 0x1f2937,
+    color: 0x1d4ed8,
     transparent: true,
-    opacity: 0.34,
+    opacity: 0.36,
   });
   group.add(new THREE.LineSegments(lineGeo, lineMat));
 
@@ -159,10 +159,10 @@ async function initThreeHiggsField() {
   const pointPos = new Float32Array(pointVertices);
   pointGeo.setAttribute("position", new THREE.BufferAttribute(pointPos, 3));
   const pointMat = new THREE.PointsMaterial({
-    color: 0x111827,
-    size: 0.036,
+    color: 0xb91c1c,
+    size: 0.04,
     transparent: true,
-    opacity: 0.68,
+    opacity: 0.72,
   });
   group.add(new THREE.Points(pointGeo, pointMat));
 
