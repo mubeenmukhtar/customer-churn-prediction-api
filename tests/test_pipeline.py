@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 import joblib
 import numpy as np
 import pandas as pd
@@ -115,3 +118,43 @@ def test_model_calibration_and_tier_consistency() -> None:
             assert tier == "High"
         else:
             assert tier in {"Low", "Medium"}
+
+
+def test_metrics_include_tuned_cv_params_and_selection() -> None:
+    metrics_path = Path(DEFAULT_MODEL_PATH).parent / "metrics.json"
+    metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+    models = metrics["models"]
+    assert set(models.keys()) == {"logistic_regression", "random_forest", "xgboost"}
+    for name, row in models.items():
+        assert isinstance(row.get("best_params"), dict) and len(row["best_params"]) > 0, name
+
+    best_by_cv = max(models.keys(), key=lambda k: models[k]["cv_roc_auc"])
+    assert metrics["best_model"] == best_by_cv
+
+
+def test_business_cost_analysis_beats_default_threshold() -> None:
+    metrics_path = Path(DEFAULT_MODEL_PATH).parent / "metrics.json"
+    metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+    policies = metrics["business_cost_analysis"]["policies"]
+
+    default_val = policies["default_0.50"]["net_value_usd"]
+    f1_val = policies["f1_optimal"]["net_value_usd"]
+    cost_val = policies["cost_optimal"]["net_value_usd"]
+
+    assert f1_val > default_val
+    assert cost_val > f1_val
+    assert policies["cost_optimal"]["recall"] > policies["default_0.50"]["recall"]
+
+
+def test_subgroup_error_analysis_covers_contracts_and_tenures() -> None:
+    metrics_path = Path(DEFAULT_MODEL_PATH).parent / "metrics.json"
+    metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+    subgroups = metrics["subgroup_error_analysis"]
+
+    assert set(subgroups["Contract"].keys()) == {"Month-to-month", "One year", "Two year"}
+    assert set(subgroups["tenure_bucket"].keys()) == {"0-12m", "13-36m", "37m+"}
+    for slices in subgroups.values():
+        for stats in slices.values():
+            assert stats["count"] > 0
+            assert abs(stats["mean_pred_prob"] - stats["actual_churn_rate"]) < 0.05
+

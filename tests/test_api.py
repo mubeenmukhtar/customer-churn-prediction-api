@@ -215,3 +215,42 @@ def test_cors_blocks_unlisted_origin(client: TestClient) -> None:
     )
     allow_origin = response.headers.get("access-control-allow-origin")
     assert allow_origin not in {"*", "https://evil.example.com"}
+
+
+def test_telemetry_headers_attached_and_propagated(client: TestClient) -> None:
+    res = client.get("/health")
+    assert res.status_code == 200
+    assert len(res.headers.get("x-request-id", "")) == 12
+    assert float(res.headers["x-process-time-ms"]) >= 0.0
+
+    traced = client.post(
+        "/predict",
+        json=HIGH_RISK_CUSTOMER,
+        headers={"X-Request-ID": "req-abc-123"},
+    )
+    assert traced.status_code == 200
+    assert traced.headers.get("x-request-id") == "req-abc-123"
+    assert float(traced.headers["x-process-time-ms"]) >= 0.0
+
+
+def test_static_modular_assets_served(client: TestClient) -> None:
+    for path in ("/static/styles.css", "/static/app.js", "/static/scene.js"):
+        res = client.get(path)
+        assert res.status_code == 200, f"Failed to serve {path}"
+        assert len(res.content) > 500
+
+
+def test_cors_preflight_restricts_headers_to_content_type(client: TestClient) -> None:
+    res = client.options(
+        "/predict",
+        headers={
+            "Origin": "http://127.0.0.1:8000",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "Content-Type",
+        },
+    )
+    assert res.status_code == 200
+    allow_headers = res.headers.get("access-control-allow-headers", "")
+    assert allow_headers != "*"
+    assert "content-type" in allow_headers.lower()
+

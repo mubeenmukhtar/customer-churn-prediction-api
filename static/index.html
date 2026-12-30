@@ -48,20 +48,20 @@
 
       <div class="metrics-strip">
         <div class="metric-cell">
-          <div class="metric-number">0.846</div>
+          <div class="metric-number">0.848</div>
           <div class="metric-label">Held-Out Test ROC-AUC</div>
         </div>
         <div class="metric-cell">
-          <div class="metric-number">0.136</div>
+          <div class="metric-number">0.135</div>
           <div class="metric-label">Calibrated Brier Score</div>
         </div>
         <div class="metric-cell">
-          <div class="metric-number">74.9%</div>
+          <div class="metric-number">73.3%</div>
           <div class="metric-label">Churn Recall</div>
         </div>
         <div class="metric-cell">
-          <div class="metric-number">18 ms</div>
-          <div class="metric-label">Average API Latency</div>
+          <div class="metric-number">30 / 30</div>
+          <div class="metric-label">Automated Pytest Checks</div>
         </div>
       </div>
     </div>
@@ -89,8 +89,8 @@
           <span class="step-index">02</span>
           <h3>Calibrated Scoring</h3>
           <p>
-            Unweighted Logistic Regression selected strictly by 5-fold CV (0.848 AUC) with
-            leak-free F1 threshold tuning yields only +0.2% mean calibration bias.
+            Hyperparameter-tuned XGBoost selected strictly by 5-fold CV (0.849 AUC) with
+            leak-free F1 &amp; cost-matrix threshold tuning yields only +0.08% mean calibration bias.
           </p>
         </div>
         <div class="card">
@@ -129,25 +129,25 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Logistic Regression</strong><span class="selected-tag">Selected</span></td>
+                <td><strong>XGBoost (Tuned)</strong><span class="selected-tag">Selected</span></td>
+                <td class="num"><strong>0.849</strong></td>
                 <td class="num"><strong>0.848</strong></td>
-                <td class="num"><strong>0.846</strong></td>
-                <td class="num"><strong>0.136</strong></td>
-                <td class="num"><strong>74.9%</strong></td>
+                <td class="num"><strong>0.135</strong></td>
+                <td class="num"><strong>73.3%</strong></td>
               </tr>
               <tr>
-                <td>XGBoost</td>
+                <td>Logistic Regression</td>
+                <td class="num">0.848</td>
                 <td class="num">0.845</td>
-                <td class="num">0.844</td>
                 <td class="num">0.136</td>
-                <td class="num">73.3%</td>
+                <td class="num">73.8%</td>
               </tr>
               <tr>
                 <td>Random Forest</td>
-                <td class="num">0.845</td>
-                <td class="num">0.842</td>
-                <td class="num">0.136</td>
-                <td class="num">67.4%</td>
+                <td class="num">0.848</td>
+                <td class="num">0.844</td>
+                <td class="num">0.137</td>
+                <td class="num">75.4%</td>
               </tr>
             </tbody>
           </table>
@@ -167,40 +167,40 @@
             <tbody>
               <tr>
                 <td>[0.0 – 0.2)</td>
-                <td class="num">734</td>
+                <td class="num">737</td>
                 <td class="num">0.066</td>
-                <td class="num">0.067</td>
+                <td class="num">0.077</td>
               </tr>
               <tr>
                 <td>[0.2 – 0.4)</td>
-                <td class="num">252</td>
-                <td class="num">0.292</td>
-                <td class="num">0.310</td>
+                <td class="num">262</td>
+                <td class="num">0.302</td>
+                <td class="num">0.252</td>
               </tr>
               <tr>
                 <td>[0.4 – 0.6)</td>
-                <td class="num">218</td>
-                <td class="num">0.491</td>
-                <td class="num">0.477</td>
+                <td class="num">226</td>
+                <td class="num">0.497</td>
+                <td class="num">0.509</td>
               </tr>
               <tr>
                 <td>[0.6 – 0.8)</td>
-                <td class="num">166</td>
-                <td class="num">0.696</td>
-                <td class="num">0.663</td>
+                <td class="num">128</td>
+                <td class="num">0.689</td>
+                <td class="num">0.695</td>
               </tr>
               <tr>
-                <td>[0.8 – 1.0)</td>
-                <td class="num">39</td>
-                <td class="num">0.840</td>
-                <td class="num">0.846</td>
+                <td>[0.8 – 1.0]</td>
+                <td class="num">56</td>
+                <td class="num">0.841</td>
+                <td class="num">0.839</td>
               </tr>
             </tbody>
           </table>
           <div class="tier-legend">
-            <span><strong>Low:</strong> &lt; 15.7%</span>
-            <span><strong>Medium:</strong> 15.7–31.3%</span>
-            <span><strong>High:</strong> &ge; 31.4%</span>
+            <span><strong>Low:</strong> &lt; 17.2%</span>
+            <span><strong>Medium:</strong> 17.2–34.3%</span>
+            <span><strong>High:</strong> &ge; 34.4%</span>
           </div>
         </div>
       </div>
@@ -213,22 +213,22 @@
       <div class="section-header">
         <h2 class="section-title">API &amp; Quick Demo</h2>
         <p class="section-desc">
-          Strict Pydantic schema validation with cross-field consistency checks and 24/24 passing pytest tests.
+          Strict Pydantic schema validation with cross-field consistency checks, request telemetry headers, and 30/30 passing pytest tests.
         </p>
       </div>
       <div class="grid-2-cards">
         <div class="card">
           <div class="card-heading">Sample Response (POST /predict)</div>
           <pre class="code-block">{
-  "churn_probability": 0.8373,
+  "churn_probability": 0.8339,
   "churn_prediction": true,
   "risk_tier": "High",
-  "threshold_used": 0.3142,
-  "model_name": "logistic_regression",
+  "threshold_used": 0.3437,
+  "model_name": "xgboost",
   "top_risk_factors": [
-    { "feature": "tenure", "shap_impact": 0.7763, "direction": "increases_risk" },
-    { "feature": "is new month to month", "shap_impact": 0.6227, "direction": "increases_risk" },
-    { "feature": "Contract Month-to-month", "shap_impact": 0.2801, "direction": "increases_risk" }
+    { "feature": "Contract Month-to-month", "shap_impact": 0.5422, "direction": "increases_risk" },
+    { "feature": "tenure", "shap_impact": 0.4927, "direction": "increases_risk" },
+    { "feature": "avg monthly spend", "shap_impact": 0.3077, "direction": "increases_risk" }
   ]
 }</pre>
         </div>

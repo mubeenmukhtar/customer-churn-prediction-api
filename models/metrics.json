@@ -4,43 +4,151 @@
   "test_rows": 1409,
   "test_churn_rate": 0.2654,
   "selection_metric": "cv_roc_auc",
-  "best_model": "logistic_regression",
+  "best_model": "xgboost",
   "models": {
     "logistic_regression": {
-      "cv_roc_auc": 0.8476,
-      "test_roc_auc": 0.846,
-      "test_pr_auc": 0.6533,
-      "test_f1": 0.6271,
-      "test_precision": 0.5395,
-      "test_recall": 0.7487,
-      "test_brier": 0.1359,
-      "test_log_loss": 0.4154,
+      "cv_roc_auc": 0.8478,
+      "test_roc_auc": 0.8454,
+      "test_pr_auc": 0.6516,
+      "test_f1": 0.6244,
+      "test_precision": 0.5412,
+      "test_recall": 0.738,
+      "test_brier": 0.1363,
+      "test_log_loss": 0.416,
       "mean_predicted_prob": 0.2677,
-      "optimal_threshold": 0.3142
+      "optimal_threshold": 0.3181,
+      "best_params": {
+        "alpha": 0.25
+      }
     },
     "random_forest": {
-      "cv_roc_auc": 0.8447,
-      "test_roc_auc": 0.8417,
-      "test_pr_auc": 0.6548,
-      "test_f1": 0.608,
-      "test_precision": 0.5538,
-      "test_recall": 0.6738,
-      "test_brier": 0.1363,
-      "test_log_loss": 0.4186,
-      "mean_predicted_prob": 0.268,
-      "optimal_threshold": 0.3738
+      "cv_roc_auc": 0.8476,
+      "test_roc_auc": 0.8435,
+      "test_pr_auc": 0.6601,
+      "test_f1": 0.6337,
+      "test_precision": 0.5465,
+      "test_recall": 0.754,
+      "test_brier": 0.1365,
+      "test_log_loss": 0.4191,
+      "mean_predicted_prob": 0.2666,
+      "optimal_threshold": 0.3298,
+      "best_params": {
+        "max_depth": 6,
+        "min_samples_leaf": 5
+      }
     },
     "xgboost": {
-      "cv_roc_auc": 0.8451,
-      "test_roc_auc": 0.8439,
-      "test_pr_auc": 0.6507,
-      "test_f1": 0.635,
-      "test_precision": 0.5603,
+      "cv_roc_auc": 0.8493,
+      "test_roc_auc": 0.8475,
+      "test_pr_auc": 0.665,
+      "test_f1": 0.6365,
+      "test_precision": 0.5626,
       "test_recall": 0.7326,
-      "test_brier": 0.1364,
-      "test_log_loss": 0.4192,
-      "mean_predicted_prob": 0.2634,
-      "optimal_threshold": 0.3319
+      "test_brier": 0.1347,
+      "test_log_loss": 0.4142,
+      "mean_predicted_prob": 0.2662,
+      "optimal_threshold": 0.3437,
+      "best_params": {
+        "learning_rate": 0.03,
+        "max_depth": 3
+      }
+    }
+  },
+  "business_cost_analysis": {
+    "offer_cost_usd": 50.0,
+    "saved_customer_value_usd": 300.0,
+    "bayes_theoretical_threshold": 0.1667,
+    "policies": {
+      "default_0.50": {
+        "threshold": 0.5,
+        "customers_contacted": 291,
+        "true_positives": 197,
+        "false_positives": 94,
+        "precision": 0.677,
+        "recall": 0.5267,
+        "net_value_usd": 44550.0,
+        "net_value_per_1000_usd": 31618.17
+      },
+      "f1_optimal": {
+        "threshold": 0.3437,
+        "customers_contacted": 487,
+        "true_positives": 274,
+        "false_positives": 213,
+        "precision": 0.5626,
+        "recall": 0.7326,
+        "net_value_usd": 57850.0,
+        "net_value_per_1000_usd": 41057.49
+      },
+      "cost_optimal": {
+        "threshold": 0.19,
+        "customers_contacted": 684,
+        "true_positives": 322,
+        "false_positives": 362,
+        "precision": 0.4708,
+        "recall": 0.861,
+        "net_value_usd": 62400.0,
+        "net_value_per_1000_usd": 44286.73
+      }
+    }
+  },
+  "subgroup_error_analysis": {
+    "Contract": {
+      "Month-to-month": {
+        "count": 773,
+        "actual_churn_rate": 0.4256,
+        "mean_pred_prob": 0.4282,
+        "roc_auc": 0.7599,
+        "f1": 0.6741,
+        "recall": 0.8267,
+        "brier": 0.1961
+      },
+      "One year": {
+        "count": 300,
+        "actual_churn_rate": 0.12,
+        "mean_pred_prob": 0.1082,
+        "roc_auc": 0.738,
+        "f1": 0.0889,
+        "recall": 0.0556,
+        "brier": 0.0982
+      },
+      "Two year": {
+        "count": 336,
+        "actual_churn_rate": 0.0268,
+        "mean_pred_prob": 0.0346,
+        "roc_auc": 0.7401,
+        "f1": 0.0,
+        "recall": 0.0,
+        "brier": 0.0259
+      }
+    },
+    "tenure_bucket": {
+      "0-12m": {
+        "count": 449,
+        "actual_churn_rate": 0.4788,
+        "mean_pred_prob": 0.4648,
+        "roc_auc": 0.7694,
+        "f1": 0.7157,
+        "recall": 0.8372,
+        "brier": 0.1971
+      },
+      "13-36m": {
+        "count": 369,
+        "actual_churn_rate": 0.271,
+        "mean_pred_prob": 0.2655,
+        "roc_auc": 0.8281,
+        "f1": 0.6311,
+        "recall": 0.77,
+        "brier": 0.1466
+      },
+      "37m+": {
+        "count": 591,
+        "actual_churn_rate": 0.0998,
+        "mean_pred_prob": 0.1158,
+        "roc_auc": 0.8085,
+        "f1": 0.2982,
+        "recall": 0.2881,
+        "brier": 0.0798
+      }
     }
   }
 }
